@@ -699,9 +699,6 @@
                         <a href="../index.html#projects" class="btn btn-outline-primary btn-lg">
                             <i class="fas fa-arrow-left me-2"></i>Retour aux projets
                         </a>
-                        <a href="#galerie" class="btn btn-primary btn-lg ms-2">
-                            <i class="fas fa-diagram-project me-2"></i>Voir la galerie du projet
-                        </a>
                     </div>
                 </div>
             </div>
@@ -719,7 +716,7 @@
                         <h3 class="mb-4">Stage réalisé au sein de</h3>
 
                         <!-- Logo avec options d'affichage -->
-                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Veolia_logo.svg" 
+                        <img src="https://cdn.franceenvironnement.com/logo/e/12683.webp" 
                              alt="Logo Veolia" 
                              class="partner-logo no-bg"
                              id="partnerLogo">
@@ -728,7 +725,7 @@
                         <div class="company-sector">Gestion déléguée des services d'eau potable et d'assainissement • Rennes, Ille-et-Vilaine</div>
                         
                         <div class="mt-4">
-                            <p><i class="fas fa-user-tie me-2"></i> Poste occupé : Géomaticien - Cartographe</p>
+                            <p><i class="fas fa-user-tie me-2"></i> Poste occupé : Stagiaire Géomaticien - Cartographe</p>
                             <p><i class="fas fa-network-wired me-2"></i> Réseaux concernés : Eau Potable (AEP) et Assainissement (ASS)</p>
                         </div>
                     </div>
@@ -768,7 +765,7 @@
                             Dans le cadre de la gestion déléguée des réseaux d'eau potable et d'assainissement, chaque nouveau 
                             raccordement (habitation, lotissement, aménageur, industriel) fait l'objet d'une demande d'intégration 
                             transmise via un formulaire dédié qui assure le suivi du dossier. Ces demandes s'accompagnent de fichiers 
-                            géographiques regroupant les objets du branchement : vannes de branchement, points de desserte, purges, 
+                            géographiques regroupant les objets du branchement : canalisations,vannes de branchement, points de desserte, purges, 
                             hydrants et équipements publics. Ma mission consiste à intégrer ces données dans le SIG métier de Veolia, 
                             VIGIE, en garantissant à la fois leur conformité au modèle de données de l'entreprise et leur cohérence 
                             topologique avec le réseau existant.
@@ -925,7 +922,7 @@
                             </div>
                         </div>
                         
-                        <h4 class="mt-4">Fonctionnalités développées</h4>
+                        <h4 class="mt-4">Fonctionnalités utilisées</h4>
                         <ul>
                             <li>Chaîne de transformation FME : mapping attributaire, contrôle de complétude, remodelage géométrique</li>
                             <li>Import objet VIGIE en mode simulation pour la correction topologique avant validation</li>
@@ -943,7 +940,7 @@
                             reformatage des données de branchements neufs, du format ESRI historique vers le modèle GPKG de Veolia.
                         </p>
                         <div class="workflow-frame mt-4">
-                            <img src="img/stage-branchements/workflow_fme.jpg" 
+                            <img src="img/Autres/screen-import-brt-neuf-fme.png" 
                                  alt="Workflow FME de préparation des branchements neufs"
                                  class="project-image"
                                  data-fullsize="img/stage-branchements/workflow_fme.jpg"
@@ -959,7 +956,7 @@
                         <h4 class="mt-4">Livrables et apports</h4>
                         <ul>
                             <li><strong>Workflow FME perfectionné</strong>, plus robuste face à l'hétérogénéité des données sources</li>
-                            <li><strong>Dizaines de dossiers de branchements intégrés</strong> dans VIGIE, de quelques unités à plus de 350 branchements</li>
+                            <li><strong>Dizaines de dossiers de branchements intégrés</strong> dans VIGIE, de quelques unités à plus de 350 branchements. Soit l'intégration au total de plus de 3500 branchements neufs.</li>
                             <li><strong>Méthodologie de contrôle</strong> de la correspondance attributaire et de la topologie, réutilisable par l'équipe</li>
                             <li><strong>Procédure de vérification post-intégration</strong> par requêtes SQL, croisant les volumes bruts et importés</li>
                         </ul>
@@ -994,7 +991,7 @@
                             <!-- Image 1 -->
                             <div class="col-12 col-md-6 col-lg-4">
                                 <div class="image-hover-container">
-                                    <img src="img/stage-branchements/import_objet_simulation.jpg"
+                                    <img src="img/Autres/screen-import-objet-simulation.png"
                                          alt="Import Objet - mode simulation" 
                                          class="project-image"
                                          data-fullsize="img/stage-branchements/import_objet_simulation.jpg"
@@ -1015,7 +1012,7 @@
                             <!-- Image 2 -->
                             <div class="col-12 col-md-6 col-lg-4">
                                 <div class="image-hover-container">
-                                    <img src="img/stage-branchements/correction_topologie.jpg"
+                                    <img src="img/Autres/screen-branchements-en-rateaux.png"
                                          alt="Correction topologique" 
                                          class="project-image"
                                          data-fullsize="img/stage-branchements/correction_topologie.jpg"
@@ -1032,29 +1029,6 @@
                                     <p>Cas complexe de topologie réseau</p>
                                 </div>
                             </div>
-
-                            <!-- Image 3 -->
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div class="image-hover-container">
-                                    <img src="img/stage-branchements/verification_sql.jpg"
-                                         alt="Vérification SQL des imports" 
-                                         class="project-image"
-                                         data-fullsize="img/stage-branchements/verification_sql.jpg"
-                                         data-title="Vérification SQL des imports"
-                                         data-description="Requêtes de contrôle sous DBeaver comparant les volumes bruts et importés">
-                                    <div class="image-overlay">
-                                        <div class="overlay-content">
-                                            <h5>Vérification SQL</h5>
-                                            <p>Requêtes de contrôle sous DBeaver comparant les volumes bruts et importés</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="text-center mt-2">
-                                    <p>Contrôle des imports (SQL / DBeaver)</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
 
                     <!-- Compétences développées -->
                     <div class="bg-section fade-in">
@@ -1099,7 +1073,7 @@
                         <h4 class="mt-4">Pistes d'amélioration identifiées</h4>
                         <ul>
                             <li>Automatisation renforcée de certains contrôles attributaires dans FME</li>
-                            <li>Documentation des cas topologiques complexes pour capitaliser les retours de la tutrice</li>
+                            <li>Documentation des cas topologiques complexes pour capitaliser les retours du service</li>
                             <li>Standardisation des requêtes SQL de vérification post-intégration</li>
                         </ul>
                     </div>
