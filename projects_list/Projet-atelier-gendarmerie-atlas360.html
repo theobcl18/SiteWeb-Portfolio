@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atelier professionnel – Gendarmerie nationale, Atlas 360 | Théo Bucaille</title>
+
+    <!-- Bootstrap CSS -->
+    <link 
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" 
+        rel="stylesheet" 
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" 
+        crossorigin="anonymous"
+    >
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #fe9b38;
+            --primary-dark: #f31212;
+            --secondary: #488ed4;
+            --dark: #000000;
+            --red: #b72a2a;
+            --light: #f8f9fa;
+            --gray: #3A3534;
+            --gray-light: #adb5bd;
+            --map-color: #c6a719;
+            --fire-orange: #e85d04;
+            --fire-red: #9d0208;
+            --smoke: #6c757d;
+            --fond: #65594c;
+
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image: url('img/fond_globe.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            z-index: -2;
+            opacity: 0.15;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(105, 102, 102, 0.95) 0%, rgba(30, 30, 30, 0.9) 100%);
+            z-index: -1;
+        }
+
+ /* ---------------------- NAVBAR ---------------------- */
+
+        .navbar {
+            background-color: #83898f;
+            border-radius: 40px;
+            margin: clamp(0.75rem, 2vw, 1.25rem) clamp(1rem, 4vw, 2rem) 0;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item {
+            color : white;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: clamp(1.25rem, 3vw, 1.5rem);
+            color: var(--light) !important;
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--light) !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+            transition: color 0.3s ease;
+            position: relative;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+        }
+
+        .navbar-nav .nav-link.active,
+        .navbar-nav .nav-link:hover {
+            color: var(--primary) !important;
+        }
+
+        .navbar-nav .nav-link.active::after,
+        .navbar-nav .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        /* Header Hero */
+        .project-header {
+            padding: clamp(6rem, 15vw, 8rem) 0 clamp(3rem, 8vw, 5rem);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-header::before {
+            content: '';
+            position: absolute;
+            top: -50%; right: -5%;
+            width: min(600px, 80vw);
+            height: min(600px, 80vw);
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(254, 155, 56, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .project-header h1 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            font-size: clamp(1.8rem, 4vw, 3rem);
+        }
+
+        .project-header .lead {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            color: var(--gray-light);
+            margin-bottom: 0.75rem;
+        }
+
+        /* Hero tags */
+        .hero-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 2rem; }
+
+        .hero-tag {
+            padding: 0.35rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .hero-tag.ferry { background: rgba(72, 142, 212, 0.2); border-color: var(--secondary); color: #88c9ff; }
+        .hero-tag.gtfs { background: rgba(254, 155, 56, 0.2); border-color: var(--primary); color: #ffbc6e; }
+        .hero-tag.ais  { background: rgba(72, 142, 212, 0.2); border-color: #2c7da0; color: #7bc8f7; }
+        .hero-tag.r { background: rgba(72, 142, 212, 0.15); border-color: #5899d4; color: #b2dcff; }
+        .hero-tag.qgis { background: rgba(72, 142, 212, 0.15); border-color: #5899d4; color: #b2dcff; }
+
+        /* Sections */
+        section { padding: clamp(3rem, 8vw, 5rem) 0; }
+
+        .section-title {
+            font-weight: 700;
+            margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+            position: relative;
+            display: inline-block;
+            font-size: clamp(1.5rem, 3.5vw, 2rem);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px; left: 0;
+            width: 60px; height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .bg-section {
+            background-color: rgba(50, 49, 49, 0.85);
+            border-radius: 15px;
+            padding: clamp(1.5rem, 4vw, 3rem);
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 20px rgb(208, 208, 208);
+            transition: transform 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .bg-section:hover { transform: translateY(-5px); }
+
+        .container {
+            max-width: 100%;
+            padding-left: clamp(1rem, 3vw, 2rem);
+            padding-right: clamp(1rem, 3vw, 2rem);
+        }
+
+        /* Info grid */
+        .stage-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            border-left: 4px solid var(--primary);
+            transition: background 0.3s ease;
+        }
+
+        .info-card:hover { background: rgba(255,255,255,0.08); }
+        .info-card i { font-size: 2rem; color: var(--primary); margin-bottom: 1rem; display: block; }
+        .info-card h5 { margin-bottom: 0.5rem; color: var(--light); font-size: 0.95rem; }
+        .info-card p  { color: var(--gray-light); margin: 0; font-size: 0.9rem; }
+
+        /* Methodology items */
+        .methodology-item {
+            border-left: 4px solid var(--primary);
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 1.5rem;
+            background: rgba(30, 30, 30, 0.5);
+            border-radius: 0 10px 10px 0;
+            transition: border-color 0.3s ease;
+        }
+
+        .methodology-item:hover { border-left-color: var(--fire-orange); }
+        .methodology-item h5 { color: var(--primary); margin-bottom: 0.75rem; }
+
+        /* Timeline */
+        .steps-timeline { position: relative; padding-left: 2rem; }
+        .steps-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0.6rem; top: 0; bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+        }
+        .step-item {
+            position: relative;
+            margin-bottom: 1.5rem;
+            padding: 1rem 1.25rem;
+            background: rgba(30,30,30,0.5);
+            border-radius: 10px;
+        }
+        .step-item::before {
+            content: '';
+            position: absolute;
+            left: -1.65rem; top: 1.2rem;
+            width: 12px; height: 12px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 2px solid var(--dark);
+        }
+        .step-item h6 { color: var(--primary); margin-bottom: 0.4rem; font-weight: 600; }
+        .step-item p  { color: var(--gray-light); margin: 0; font-size: 0.9rem; }
+
+        /* Stat cards */
+        .stat-card {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid var(--primary);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        .stat-card:hover { border-color: var(--fire-orange); transform: translateY(-4px); box-shadow: 0 8px 24px rgba(232, 93, 4, 0.2); }
+        .stat-number { font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 700; color: var(--primary); display: block; margin-bottom: 0.5rem; }
+        .stat-label { color: var(--gray-light); font-size: 0.9rem; }
+
+        /* Indice cards */
+        .indice-card {
+            background: rgba(30,30,30,0.7);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.08);
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+        .indice-card:hover { border-color: var(--primary); transform: translateY(-4px); }
+        .indice-card .formula {
+            font-family: 'Courier New', monospace;
+            background: rgba(0,0,0,0.4);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            color: #ffb347;
+            font-size: 0.95rem;
+            margin: 1rem 0;
+            text-align: center;
+            border-left: 3px solid var(--primary);
+        }
+        .indice-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+
+        /* Tableaux / class-row */
+        .class-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            background: rgba(30,30,30,0.5);
+            transition: background 0.2s ease;
+        }
+        .class-row:hover { background: rgba(50,50,50,0.7); }
+        .class-dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+        .class-name { flex: 1; font-weight: 500; }
+        .class-pct  { font-weight: 700; color: var(--primary); min-width: 55px; text-align: right; }
+        .pct-bar {
+            flex: 2;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .pct-fill { height: 100%; border-radius: 3px; }
+
+        /* Figures cartographiques */
+        .fig-card {
+            margin: 0;
+            height: 100%;
+            background: rgba(0,0,0,0.35);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: border-color 0.3s ease;
+        }
+        .fig-card:hover { border-color: var(--primary); }
+        .fig-card img { width: 100%; height: auto; display: block; }
+        .fig-card figcaption { padding: 0.75rem 1rem; color: var(--gray-light); font-size: 0.85rem; }
+
+        .note-box {
+            background: rgba(232, 93, 4, 0.1);
+            border: 1px solid rgba(232,93,4,0.3);
+            border-radius: 10px;
+            padding: 1rem 1.25rem;
+            margin: 1rem 0;
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+        }
+        .note-box i { color: var(--fire-orange); margin-top: 0.1rem; flex-shrink: 0; }
+        .note-box p { margin: 0; color: var(--gray-light); font-size: 0.9rem; }
+
+        .badge {
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            margin: 0.25rem;
+            border-radius: 20px;
+        }
+        .bg-primary  { background-color: var(--primary)   !important; }
+        .bg-secondary{ background-color: var(--secondary) !important; }
+        .text-primary{ color: var(--primary) !important; }
+
+        .btn {
+            border-radius: 30px;
+            padding: 0.75rem clamp(1.5rem, 3vw, 2rem);
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-primary { background-color: var(--primary); border-color: var(--primary); }
+        .btn-primary:hover { background-color: var(--primary-dark); border-color: var(--primary-dark); transform: translateY(-3px); }
+        .btn-outline-primary { color: var(--primary); border-color: var(--primary); }
+        .btn-outline-primary:hover { background-color: var(--primary); border-color: var(--primary); transform: translateY(-3px); }
+
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        footer { border-top: 1px solid rgba(255,255,255,0.1); padding: 2rem 0; }
+        .social-links a {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 40px; height: 40px;
+            background-color: rgb(164, 97, 20);
+            border-radius: 50%;
+            margin: 0 0.5rem;
+            color: var(--light);
+            transition: all 0.3s ease;
+        }
+        .social-links a:hover { background-color: var(--primary); transform: translateY(-3px); }
+
+        @media (max-width: 768px) {
+            .navbar-collapse {
+                background-color: rgba(18,18,18,0.95);
+                padding: 1rem;
+                border-radius: 10px;
+                margin-top: 1rem;
+                backdrop-filter: blur(10px);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">Théo Bucaille</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar"
+                    aria-controls="navbar" aria-expanded="false" aria-label="Afficher le menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbar">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="../index.html#about">À propos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../index.html#map-section">Parcours</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../index.html#projects">Projets</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../index.html#cartotheque">Cartothèque</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../index.html#skills">Compétences</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HEADER -->
+    <header class="project-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10">
+                    <p class="text-primary fw-semibold mb-2" style="letter-spacing:0.08em; font-size:0.85rem;">
+                        <i class="fas fa-shield-alt me-2"></i>ATELIER PROFESSIONNEL — M1 SIGAT — JANVIER À MAI 2026
+                    </p>
+                    <h1>Gendarmerie nationale<br>Atlas 360 – phase 2</h1>
+                    <p class="lead">19 planches thématiques sur les flux et réseaux, déclinées sur 4 départements, pour aider les commandants de groupement à s’approprier leur territoire</p>
+                    <div class="hero-tags">
+                        <span class="hero-tag qgis">QGIS</span>
+                        <span class="hero-tag gtfs">Atlas départementaux</span>
+                        <span class="hero-tag ais">Flux & réseaux</span>
+                        <span class="hero-tag ferry">Open data</span>
+                        <span class="hero-tag r">Travail en groupe de 8</span>
+                    </div>
+                    <a href="../index.html#projects" class="btn btn-outline-primary">
+                        <i class="fas fa-arrow-left me-2"></i>Retour aux projets
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="project-content" class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+
+                    <!-- INFOS PROJET -->
+                    <div class="bg-section fade-in">
+                        <div class="stage-info-grid">
+                            <div class="info-card"><i class="fas fa-calendar-alt"></i><h5>Période</h5><p>Janvier à mai 2026</p></div>
+                            <div class="info-card"><i class="fas fa-graduation-cap"></i><h5>Formation</h5><p>Master 1 SIGAT</p></div>
+                            <div class="info-card"><i class="fas fa-building"></i><h5>Commanditaire</h5><p>Gendarmerie nationale, Département de Géo-Exploitation Opérationnelle</p></div>
+                            <div class="info-card"><i class="fas fa-users"></i><h5>Organisation</h5><p>Groupe de 8 étudiants</p></div>
+                            <div class="info-card"><i class="fas fa-file-alt"></i><h5>Rendus</h5><p>Planches, fiche méthodologique et catalogue de données</p></div>
+                            <div class="info-card"><i class="fas fa-cogs"></i><h5>Outils</h5><p>QGIS · SQL · Excel · Flourish · Inkscape · Canva</p></div>
+                        </div>
+                        <div class="text-center mt-4 pt-2 border-top border-secondary" style="opacity: 0.85;">
+                            <strong><i class="fas fa-users me-1"></i> Projet réalisé avec :</strong> <a href="https://fr.linkedin.com/in/cyrille-jo%C3%ABl-andr%C3%A91" target="_blank" rel="noopener" class="text-decoration-none">Cyrille André</a>, <a href="https://www.linkedin.com/in/thomas-barbieri-a1b7a4447/" target="_blank" rel="noopener" class="text-decoration-none">Thomas Barbieri</a>, <a href="https://www.linkedin.com/in/lilian-danielo-28b853223/" target="_blank" rel="noopener" class="text-decoration-none">Lilian Danielo</a>, <a href="https://www.linkedin.com/in/marion-herv%C3%A9-501445204" target="_blank" rel="noopener" class="text-decoration-none">Marion Hervé</a>, <a href="https://www.linkedin.com/in/antoine-menissez-766085360/" target="_blank" rel="noopener" class="text-decoration-none">Antoine Menissez</a>, <a href="https://fr.linkedin.com/in/alexys-nauleau-1073b7335" target="_blank" rel="noopener" class="text-decoration-none">Alexys Nauleau</a>, <a href="https://ci.linkedin.com/in/faruquadeen-muhammed-sanni-014324200" target="_blank" rel="noopener" class="text-decoration-none">Faruquadeen Sanni</a>
+                        </div>
+                    </div>
+
+                    <!-- CONTEXTE -->
+                    <div class="bg-section fade-in">
+                        <h2 class="section-title">Présentation & contexte</h2>
+                        <p>Lancé en 2025 et porté par le Département de Géo-Exploitation Opérationnelle, le projet <strong>Atlas 360</strong> vise à doter chaque commandant de groupement de gendarmerie d’un atlas de son territoire d’exercice. Les thématiques couvrent la géographie humaine, urbaine, rurale, physique et sociale, pour faciliter l’appropriation du territoire.</p>
+                        <p>Le projet avance par phases, en partenariat avec le Master SIGAT :</p>
+                        <div class="steps-timeline">
+                            <div class="step-item"><h6><i class="fas fa-flag me-2"></i>Phase 1 – M1 SIGAT 2024-2025</h6><p>Atelier professionnel de 10 étudiants : exploration de plusieurs thématiques (population, agriculture, industrie…).</p></div>
+                            <div class="step-item"><h6><i class="fas fa-redo me-2"></i>Reprise – stage de fin d’études de Thomas Lemoigne (M2)</h6><p>Reprise de la phase 1 : automatisation des planches et reprise des indicateurs.</p></div>
+                            <div class="step-item"><h6><i class="fas fa-rocket me-2"></i>Phase 2 – M1 SIGAT 2025-2026 (notre atelier)</h6><p>Atelier professionnel de 8 étudiants : 6 nouvelles thématiques autour des réseaux.</p></div>
+                        </div>
+                        <div class="row g-3 my-3">
+                            <div class="col-6 col-md-3"><div class="stat-card"><span class="stat-number">6</span><span class="stat-label">thématiques de réseaux</span></div></div>
+                            <div class="col-6 col-md-3"><div class="stat-card"><span class="stat-number">19</span><span class="stat-label">planches</span></div></div>
+                            <div class="col-6 col-md-3"><div class="stat-card"><span class="stat-number">4</span><span class="stat-label">départements étudiés</span></div></div>
+                            <div class="col-6 col-md-3"><div class="stat-card"><span class="stat-number">8</span><span class="stat-label">étudiants dans le groupe</span></div></div>
+                        </div>
+                        <p>Le travail de notre promotion est repris pour sa suite par Hugo Begu, stagiaire de fin d’études du master SIGAT à la Gendarmerie nationale, chargé de faire avancer Atlas 360.</p>
+                    </div>
+
+                    <!-- THÉMATIQUES & TERRITOIRES -->
+                    <div class="bg-section fade-in">
+                        <h2 class="section-title">Thématiques et départements étudiés</h2>
+                        <p>Chaque thématique compte de 2 à 5 planches, toutes liées aux réseaux.</p>
+                        <div class="mb-3">
+                            <span class="badge bg-primary">Ferroviaire</span>
+                            <span class="badge bg-primary">Routier</span>
+                            <span class="badge bg-primary">Aérien</span>
+                            <span class="badge bg-secondary">Télécommunication</span>
+                            <span class="badge bg-secondary">Énergie</span>
+                            <span class="badge bg-secondary">Maritime / Fluvial</span>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-6 col-md-3"><div class="stat-card"><span class="stat-number">29</span><span class="stat-label">Finistère</span></div></div>
+                            <div class="col-6 col-md-3"><div class="stat-card"><span class="stat-number">64</span><span class="stat-label">Pyrénées-Atlantiques</span></div></div>
+                            <div class="col-6 col-md-3"><div class="stat-card"><span class="stat-number">63</span><span class="stat-label">Puy-de-Dôme</span></div></div>
+                            <div class="col-6 col-md-3"><div class="stat-card"><span class="stat-number">57</span><span class="stat-label">Moselle</span></div></div>
+                        </div>
+                        <p class="mt-3">Ces quatre départements offrent des contextes variés (littoral, relief, massifs forestiers), qui mettent à l’épreuve la reproductibilité des planches.</p>
+                        <div class="row g-4 my-2">
+                            <div class="col-12">
+                                <figure class="fig-card">
+                                    <a href="../img/Autres/gendarmerie-moselle-planches.webp" target="_blank"><img src="../img/Autres/gendarmerie-moselle-planches.webp" alt="Les planches du département de la Moselle" loading="lazy"></a>
+                                    <figcaption><strong>Les planches du département de la Moselle</strong> — vue d’ensemble des six thématiques</figcaption>
+                                </figure>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- OBJECTIFS & LIVRABLES -->
+                    <div class="bg-section fade-in">
+                        <h2 class="section-title">Commande & livrables</h2>
+                        <div class="row g-4">
+                            <div class="col-md-6"><div class="methodology-item"><h5><i class="fas fa-network-wired me-2"></i>Thématiques des réseaux</h5><p>Traiter les réseaux de la façon la plus large et la plus complète possible.</p></div></div>
+                            <div class="col-md-6"><div class="methodology-item"><h5><i class="fas fa-th-large me-2"></i>Planches thématiques</h5><p>Proposer de nouvelles planches, organisées de façon hiérarchisée, pour 4 départements.</p></div></div>
+                            <div class="col-md-6"><div class="methodology-item"><h5><i class="fas fa-database me-2"></i>Base de données</h5><p>Constituer un inventaire des données open data sur les réseaux mobilisées pendant l’atelier.</p></div></div>
+                            <div class="col-md-6"><div class="methodology-item"><h5><i class="fas fa-sync-alt me-2"></i>Reproductible et automatisable</h5><p>Concevoir les planches pour qu’elles soient reproductibles, en vue d’une automatisation finale.</p></div></div>
+                        </div>
+                        <p class="mt-4">Trois livrables étaient attendus : les <strong>planches thématiques</strong>, les <strong>chaînes de traitement et la méthodologie</strong>, et les <strong>tableaux de données</strong>.</p>
+                    </div>
+
+                    <!-- MÉTHODOLOGIE -->
+                    <div class="bg-section fade-in">
+                        <h2 class="section-title">Méthodologie & organisation</h2>
+                        <div class="steps-timeline">
+                            <div class="step-item"><h6><i class="fas fa-clipboard-check me-2"></i>Étape 1 – Note de cadrage</h6><p>Rédaction d’une note de cadrage, validée par le commanditaire, qui arrête le sujet, la méthode de travail et les livrables.</p></div>
+                            <div class="step-item"><h6><i class="fas fa-search me-2"></i>Étape 2 – Repérage et nettoyage des données</h6><p>Identification des données open data disponibles sur les réseaux, puis nettoyage.</p></div>
+                            <div class="step-item"><h6><i class="fas fa-palette me-2"></i>Étape 3 – Charte graphique</h6><p>Mise en place d’une charte graphique uniforme pour toutes les planches.</p></div>
+                            <div class="step-item"><h6><i class="fas fa-chart-pie me-2"></i>Étape 4 – Indicateurs et premiers essais</h6><p>Production d’indicateurs (chiffres clés, graphiques) et premiers essais cartographiques.</p></div>
+                            <div class="step-item"><h6><i class="fas fa-users-cog me-2"></i>Étape 5 – Production en sous-groupes</h6><p>Réalisation des planches graphiques et cartographiques par thématique, en petits groupes d’étudiants.</p></div>
+                            <div class="step-item"><h6><i class="fas fa-box-open me-2"></i>Étape 6 – Finalisation des livrables</h6><p>Assemblage des planches, de la fiche méthodologique qui détaille l’ensemble des traitements, et du tableau de données.</p></div>
+                        </div>
+                        <div class="row g-4 mt-1">
+                            <div class="col-md-6"><div class="methodology-item"><h5><i class="fas fa-comments me-2"></i>Dans le groupe de travail</h5><p>Concertation avec tous les membres du groupe et réunions hebdomadaires.</p></div></div>
+                            <div class="col-md-6"><div class="methodology-item"><h5><i class="fas fa-handshake me-2"></i>Avec le commanditaire</h5><p>Réunions de coordination et étude du besoin métier.</p></div></div>
+                        </div>
+                    </div>
+
+                    <!-- DOCUMENTATION -->
+                    <div class="bg-section fade-in">
+                        <h2 class="section-title">Documentation des traitements</h2>
+                        <p>Pour que les planches soient reproductibles, chaque traitement est documenté dans une <strong>fiche méthodologique</strong> « Atlas 360 – Thématique Flux & Réseaux ». Elle décrit les chaînes de traitement sous forme de schémas (par exemple : intersection avec les départements, filtre sur le type de voie, agrégation, calcul de longueur et de densité du réseau routier).</p>
+                        <p>Un <strong>catalogue de données</strong> complète la fiche. Pour chaque planche, il recense la mise en forme finale (carte, graphique, chiffre clé), le nom et la description de la donnée, son producteur, son format, son lien, sa date de mise à jour et sa fréquence d’actualisation.</p>
+                    </div>
+
+                    <!-- CONTRIBUTION FERROVIAIRE -->
+                    <div class="bg-section fade-in" id="ferroviaire">
+                        <h2 class="section-title">Ma contribution : la thématique ferroviaire</h2>
+                        <p>J’ai travaillé sur la thématique <strong>ferroviaire</strong> avec BARBIERI Thomas, la plus fournie de l’atlas avec <strong>5 planches par département</strong>. Elles s’organisent autour de trois axes : la hiérarchisation du réseau, ses points sensibles (risques) et les flux de voyageurs. Les chiffres ci-dessous sont ceux de la <strong>Moselle</strong>, prise comme exemple.</p>
+                        <div class="row g-4 my-2">
+                            <div class="col-md-6"><div class="methodology-item"><h5><i class="fas fa-layer-group me-2"></i>Hiérarchisation (planches 1 et 2)</h5><p>Typologie du réseau (voies électrifiées, non électrifiées, lignes à grande vitesse, voies non exploitées) et part du département dans le réseau de la région Grand-Est.</p></div></div>
+                            <div class="col-md-6"><div class="methodology-item"><h5><i class="fas fa-exclamation-triangle me-2"></i>Risques (planche 3)</h5><p>Points sensibles du réseau : tunnels et passages à niveau, avec ceux qui présentent un risque.</p></div></div>
+                            <div class="col-md-6"><div class="methodology-item"><h5><i class="fas fa-users me-2"></i>Flux (planches 4 et 5)</h5><p>Fréquentation des gares, évolution depuis 2015 et offre théorique hebdomadaire de trains.</p></div></div>
+                            <div class="col-md-6"><div class="methodology-item"><h5><i class="fas fa-database me-2"></i>Données mobilisées</h5><p>IGN (BD TOPO, tronçons de voies ferrées), SNCF Réseau (passages à niveau, tunnels), Gares & Connexions (fréquentation) et SNCF Voyageurs (horaires GTFS).</p></div></div>
+                        </div>
+                        <div class="row g-3 my-3">
+                            <div class="col-6 col-md-3"><div class="stat-card"><span class="stat-number">804 km</span><span class="stat-label">de voies ferroviaires en 2025, soit 1er département de la région Grand-Est</span></div></div>
+                            <div class="col-6 col-md-3"><div class="stat-card"><span class="stat-number">219</span><span class="stat-label">passages à niveau, dont 42 à risque en cas d’abaissement des véhicules</span></div></div>
+                            <div class="col-6 col-md-3"><div class="stat-card"><span class="stat-number">20,5 M</span><span class="stat-label">voyageurs dans 25 gares en 2024, soit 17 % de la région</span></div></div>
+                            <div class="col-6 col-md-3"><div class="stat-card"><span class="stat-number">+29 %</span><span class="stat-label">de voyageurs entre 2015 et 2024 en Moselle</span></div></div>
+                        </div>
+                        <div class="row g-4 my-2">
+                            <div class="col-md-4">
+                                <figure class="fig-card">
+                                    <a href="../img/Autres/gendarmerie-ferroviaire-1-typologie.webp" target="_blank"><img src="../img/Autres/gendarmerie-ferroviaire-1-typologie.webp" alt="Planche 1 – Typologie du réseau" loading="lazy"></a>
+                                    <figcaption><strong>Planche 1 – Typologie du réseau</strong> — voies ferrées principales, lignes à grande vitesse et voies non exploitées</figcaption>
+                                </figure>
+                            </div>
+                            <div class="col-md-4">
+                                <figure class="fig-card">
+                                    <a href="../img/Autres/gendarmerie-ferroviaire-2-donnees.webp" target="_blank"><img src="../img/Autres/gendarmerie-ferroviaire-2-donnees.webp" alt="Planche 2 – Les données" loading="lazy"></a>
+                                    <figcaption><strong>Planche 2 – Les données</strong> — 539 km de voies principales (dont 77 km réservés au fret), 87,5 % électrifiées, comparaison avec la région</figcaption>
+                                </figure>
+                            </div>
+                            <div class="col-md-4">
+                                <figure class="fig-card">
+                                    <a href="../img/Autres/gendarmerie-ferroviaire-3-points-sensibles.webp" target="_blank"><img src="../img/Autres/gendarmerie-ferroviaire-3-points-sensibles.webp" alt="Planche 3 – Points sensibles" loading="lazy"></a>
+                                    <figcaption><strong>Planche 3 – Points sensibles</strong> — 18 tunnels (510 m en moyenne) et passages à niveau</figcaption>
+                                </figure>
+                            </div>
+                            <div class="col-md-6">
+                                <figure class="fig-card">
+                                    <a href="../img/Autres/gendarmerie-ferroviaire-4-frequentation-gares.webp" target="_blank"><img src="../img/Autres/gendarmerie-ferroviaire-4-frequentation-gares.webp" alt="Planche 4 – Fréquentation des gares" loading="lazy"></a>
+                                    <figcaption><strong>Planche 4 – Fréquentation des gares</strong> — 20,5 millions de voyageurs en 2024</figcaption>
+                                </figure>
+                            </div>
+                            <div class="col-md-6">
+                                <figure class="fig-card">
+                                    <a href="../img/Autres/gendarmerie-ferroviaire-5-evolution-offre.webp" target="_blank"><img src="../img/Autres/gendarmerie-ferroviaire-5-evolution-offre.webp" alt="Planche 5 – Évolution et offre" loading="lazy"></a>
+                                    <figcaption><strong>Planche 5 – Évolution et offre</strong> — gares principales par zone police et gendarmerie, 2 747 trains par semaine type en Moselle</figcaption>
+                                </figure>
+                            </div>
+                        </div>
+                        <div class="note-box"><i class="fas fa-info-circle"></i><p>L’analyse porte sur le réseau ferroviaire structurant, c’est-à-dire les lignes ouvertes à la circulation. Les voies de service (triage, garage, embranchements) ne sont ni cartographiées ni intégrées aux indicateurs, et le nombre de voies n’est pas représenté.</p></div>
+                    </div>
+
+                    <!-- DONNÉES -->
+                    <div class="bg-section fade-in">
+                        <h2 class="section-title">Données & bibliographie</h2>
+                        <div class="row g-4">
+                            <div class="col-md-4"><div class="methodology-item"><h5><i class="fas fa-bolt me-2"></i>Gestionnaires de réseaux</h5><p>Agence ORE, EDF, Enedis, GRDF, NaTran, ODRÉ, RTE, SNCF, Teréga.</p></div></div>
+                            <div class="col-md-4"><div class="methodology-item"><h5><i class="fas fa-landmark me-2"></i>Opérateurs étatiques</h5><p>ANFR, ARCEP, Cerema, EMODnet, IGN, Insee, Ministère de la Transition écologique et de la Cohésion des territoires, OFB, SHOM.</p></div></div>
+                            <div class="col-md-4"><div class="methodology-item"><h5><i class="fas fa-globe-europe me-2"></i>Autres acteurs</h5><p>FlightRadar24, OpenStreetMap, UAF&amp;FA.</p></div></div>
+                        </div>
+                    </div>
+
+                    <!-- BILAN -->
+                    <div class="bg-section fade-in">
+                        <h2 class="section-title">Difficultés, apports & perspectives</h2>
+                        <div class="row g-4">
+                            <div class="col-md-4"><div class="methodology-item"><h5><i class="fas fa-exclamation-circle me-2"></i>Difficultés rencontrées</h5><p>Travail réalisé exclusivement à partir de données open data, et difficulté à traduire les enjeux métiers propres à chaque thématique.</p></div></div>
+                            <div class="col-md-4"><div class="methodology-item"><h5><i class="fas fa-graduation-cap me-2"></i>Apports</h5><p>Mise en pratique de compétences techniques, développement de compétences thématiques, gestion de projet et organisation.</p></div></div>
+                            <div class="col-md-4"><div class="methodology-item"><h5><i class="fas fa-road me-2"></i>Perspectives</h5><p>Diversifier les données (indicateurs sociodémographiques, croisement avec des données métiers) et clarifier l’intention métier avec des acteurs opérationnels.</p></div></div>
+                        </div>
+                    </div>
+
+                    <!-- RENDU -->
+                    <div class="bg-section fade-in" id="rendu">
+                        <h2 class="section-title">Rendu final</h2>
+                        <p>La restitution publique de l’atelier (29 pages) est consultable en PDF.</p>
+                        <div class="text-center py-3">
+                            <a href="../img/Dossier/Dossier-restitution-publique-atelier-atlas360-M1-SIGAT.pdf" target="_blank" class="btn btn-primary me-2 mb-2">
+                                <i class="fas fa-external-link-alt me-2"></i>Ouvrir la restitution (PDF)
+                            </a>
+                            <button type="button" class="btn btn-outline-primary mb-2"
+                                    onclick="var f=document.getElementById('rendu-frame'); f.src='../img/Dossier/Dossier-restitution-publique-atelier-atlas360-M1-SIGAT.pdf'; f.style.display='block'; this.style.display='none';">
+                                <i class="fas fa-eye me-2"></i>Charger l’aperçu ici
+                            </button>
+                            <iframe id="rendu-frame" title="Restitution publique Atlas 360 – M1 SIGAT 2025-2026" loading="lazy" style="display:none; width:100%; height:1000px; border:0; border-radius:12px; margin-top:1rem; background:#fff;"></iframe>
+                            <p class="mt-3" style="color:var(--gray-light); font-size:0.9rem;">
+                                <i class="fas fa-file-pdf me-2 text-primary"></i>
+                                Restitution publique Gendarmerie nationale – Atlas 360, M1 SIGAT 2025-2026
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- COMPÉTENCES -->
+                    <div class="bg-section fade-in">
+                        <h2 class="section-title">Compétences mobilisées</h2>
+                        <div>
+                            <span class="badge bg-primary">QGIS</span>
+                            <span class="badge bg-primary">Cartographie thématique</span>
+                            <span class="badge bg-primary">Données open data</span>
+                            <span class="badge bg-secondary">Réseaux ferroviaires</span>
+                            <span class="badge bg-secondary">SQL</span>
+                            <span class="badge bg-secondary">Excel</span>
+                            <span class="badge bg-secondary">Flourish</span>
+                            <span class="badge" style="background:var(--fire-orange);">Inkscape · Canva</span>
+                            <span class="badge" style="background:var(--fire-orange);">Charte graphique</span>
+                            <span class="badge" style="background:var(--fire-orange);">Documentation des traitements</span>
+                            <span class="badge" style="background:var(--fire-orange);">Gestion de projet</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-4">
+        <div class="container text-center">
+            <p>&copy; <span id="year"></span> Théo Bucaille — Tous droits réservés.</p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/théo-bucaille/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                <a href="mailto:theo.bucaille1@gmail.com"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+            crossorigin="anonymous"></script>
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
