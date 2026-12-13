@@ -22,8 +22,8 @@
 |---------|-------------------|
 | SIG & analyse spatiale | QGIS, ArcGIS, SNAP (télédétection), PostGIS |
 | Sémiologie graphique | Inkscape
-| Bases de données spatiales | PostgreSQL / DBeaver, pgAdmin |
-| Traitement & statistiques | R, Python |
+| Bases de données spatiales | PostgreSQL , DBeaver/ pgAdmin |
+| Traitement & statistiques | R, Python, FME |
 | Versionnement & collaboration | Git, GitHub |
 | Cartographie & diffusion | HTML/CSS/JAVASRIPT (Leaflet, MapLibre GL JS) |
 
