@@ -231,10 +231,13 @@
                         <strong>Stage :</strong> Intégration, gestion et automatisation de données réseaux d’eau potable et d’assainissement<br>
                         <strong>Période :</strong> 3 mois - 2026 <br>
                         <strong>Mission1 :</strong> Intégration de branchements neufs (Mapping FME et correctif topologique) <br>
-                        <strong>Mission2 :</strong> FME : Import de plans de récolement de Nantes Métropole au format compatible avec la BDD PostGIS de Veolia <br>
-                        <strong>Mission3 :</strong> SQL (DBeaver) : Mise en place de vues pour export suivant le CTTP du client <br>
-                        <strong>Mission4 :</strong> Model Builder QGIS / FME / SQL : Mise à jour des zones découpant le réseau d'AEP et d'ASS pour permettre aux cartographes mettre à jour de manière autonome et régulière leur périmètre. (Étage de sectorisation, de pression et bassin de collecte)
+                        <strong>Mission2 :</strong> SQL (DBeaver) : Mise en place de vues pour export suivant le CTTP du client <br>
+                        <strong>Mission3 :</strong> FME : Import de plans de récolement de Nantes Métropole au format compatible avec la BDD PostGIS de Veolia <br>
+                        <strong>Mission4 :</strong> Model Builder QGIS / SQL : Mise à jour des zones découpant le réseau d'AEP et d'ASS pour permettre aux cartographes mettre à jour de manière autonome et régulière leur périmètre. (Étage de sectorisation, de pression et bassin de collecte)
                     </div>
+                    <a href="./projects_list/Projet-stage-Int-brt-neuf.html" class="popup-link" target="_blank">
+                        🔍 Voir le projet
+                    </a>
                 `
             }
         ];

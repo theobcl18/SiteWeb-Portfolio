@@ -226,7 +226,7 @@
     }
     
     .text-primary {
-    --bs-text-opacity 1;
+    --bs-text-opacity: 1;
     color: rgb(253 104 13) !important;
     } 
 

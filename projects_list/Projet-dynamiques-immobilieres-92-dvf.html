@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamiques et sous-marchés immobiliers – Hauts-de-Seine (DVF) | Théo Bucaille</title>
+
+    <!-- Bootstrap CSS -->
+    <link 
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" 
+        rel="stylesheet" 
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" 
+        crossorigin="anonymous"
+    >
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #fe9b38;
+            --primary-dark: #f31212;
+            --secondary: #488ed4;
+            --dark: #000000;
+            --red: #b72a2a;
+            --light: #f8f9fa;
+            --gray: #3A3534;
+            --gray-light: #adb5bd;
+            --map-color: #c6a719;
+            --fire-orange: #e85d04;
+            --fire-red: #9d0208;
+            --smoke: #6c757d;
+            --fond: #65594c;
+
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image: url('img/fond_globe.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            z-index: -2;
+            opacity: 0.15;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(105, 102, 102, 0.95) 0%, rgba(30, 30, 30, 0.9) 100%);
+            z-index: -1;
+        }
+
+ /* ---------------------- NAVBAR ---------------------- */
+
+        .navbar {
+            background-color: #83898f;
+            border-radius: 40px;
+            margin: clamp(0.75rem, 2vw, 1.25rem) clamp(1rem, 4vw, 2rem) 0;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item {
+            color : white;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: clamp(1.25rem, 3vw, 1.5rem);
+            color: var(--light) !important;
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--light) !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+            transition: color 0.3s ease;
+            position: relative;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+        }
+
+        .navbar-nav .nav-link.active,
+        .navbar-nav .nav-link:hover {
+            color: var(--primary) !important;
+        }
+
+        .navbar-nav .nav-link.active::after,
+        .navbar-nav .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        /* Header Hero */
+        .project-header {
+            padding: clamp(6rem, 15vw, 8rem) 0 clamp(3rem, 8vw, 5rem);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-header::before {
+            content: '';
+            position: absolute;
+            top: -50%; right: -5%;
+            width: min(600px, 80vw);
+            height: min(600px, 80vw);
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(254, 155, 56, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .project-header h1 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            font-size: clamp(1.8rem, 4vw, 3rem);
+        }
+
+        .project-header .lead {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            color: var(--gray-light);
+            margin-bottom: 0.75rem;
+        }
+
+        /* Hero tags */
+        .hero-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 2rem; }
+
+        .hero-tag {
+            padding: 0.35rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .hero-tag.ferry { background: rgba(72, 142, 212, 0.2); border-color: var(--secondary); color: #88c9ff; }
+        .hero-tag.gtfs { background: rgba(254, 155, 56, 0.2); border-color: var(--primary); color: #ffbc6e; }
+        .hero-tag.ais  { background: rgba(72, 142, 212, 0.2); border-color: #2c7da0; color: #7bc8f7; }
+        .hero-tag.r { background: rgba(72, 142, 212, 0.15); border-color: #5899d4; color: #b2dcff; }
+        .hero-tag.qgis { background: rgba(72, 142, 212, 0.15); border-color: #5899d4; color: #b2dcff; }
+
+        /* Sections */
+        section { padding: clamp(3rem, 8vw, 5rem) 0; }
+
+        .section-title {
+            font-weight: 700;
+            margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+            position: relative;
+            display: inline-block;
+            font-size: clamp(1.5rem, 3.5vw, 2rem);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px; left: 0;
+            width: 60px; height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .bg-section {
+            background-color: rgba(50, 49, 49, 0.85);
+            border-radius: 15px;
+            padding: clamp(1.5rem, 4vw, 3rem);
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgb(207, 157, 123);
+            transition: transform 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 0.5px solid rgb(207, 140, 96);
+        }
+
+        .bg-section:hover { transform: translateY(-5px); }
+
+        .container {
+            max-width: 100%;
+            padding-left: clamp(1rem, 3vw, 2rem);
+            padding-right: clamp(1rem, 3vw, 2rem);
+        }
+
+        /* Info grid */
+        .stage-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            border-left: 4px solid var(--primary);
+            transition: background 0.3s ease;
+        }
+
+        .info-card:hover { background: rgba(255,255,255,0.08); }
+        .info-card i { font-size: 2rem; color: var(--primary); margin-bottom: 1rem; display: block; }
+        .info-card h5 { margin-bottom: 0.5rem; color: var(--light); font-size: 0.95rem; }
+        .info-card p  { color: var(--gray-light); margin: 0; font-size: 0.9rem; }
+
+        /* Methodology items */
+        .methodology-item {
+            border-left: 4px solid var(--primary);
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 1.5rem;
+            background: rgba(30, 30, 30, 0.5);
+            border-radius: 0 10px 10px 0;
+            transition: border-color 0.3s ease;
+        }
+
+        .methodology-item:hover { border-left-color: var(--fire-orange); }
+        .methodology-item h5 { color: var(--primary); margin-bottom: 0.75rem; }
+
+        /* Timeline */
+        .steps-timeline { position: relative; padding-left: 2rem; }
+        .steps-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0.6rem; top: 0; bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+        }
+        .step-item {
+            position: relative;
+            margin-bottom: 1.5rem;
+            padding: 1rem 1.25rem;
+            background: rgba(30,30,30,0.5);
+            border-radius: 10px;
+        }
+        .step-item::before {
+            content: '';
+            position: absolute;
+            left: -1.65rem; top: 1.2rem;
+            width: 12px; height: 12px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 2px solid var(--dark);
+        }
+        .step-item h6 { color: var(--primary); margin-bottom: 0.4rem; font-weight: 600; }
+        .step-item p  { color: var(--gray-light); margin: 0; font-size: 0.9rem; }
+
+        /* Stat cards */
+        .stat-card {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid var(--primary);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        .stat-card:hover { border-color: var(--fire-orange); transform: translateY(-4px); box-shadow: 0 8px 24px rgba(232, 93, 4, 0.2); }
+        .stat-number { font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 700; color: var(--primary); display: block; margin-bottom: 0.5rem; }
+        .stat-label { color: var(--gray-light); font-size: 0.9rem; }
+
+        /* Indice cards */
+        .indice-card {
+            background: rgba(30,30,30,0.7);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.08);
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+        .indice-card:hover { border-color: var(--primary); transform: translateY(-4px); }
+        .indice-card .formula {
+            font-family: 'Courier New', monospace;
+            background: rgba(0,0,0,0.4);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            color: #ffb347;
+            font-size: 0.95rem;
+            margin: 1rem 0;
+            text-align: center;
+            border-left: 3px solid var(--primary);
+        }
+        .indice-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+
+        /* Tableaux / class-row */
+        .class-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            background: rgba(30,30,30,0.5);
+            transition: background 0.2s ease;
+        }
+        .class-row:hover { background: rgba(50,50,50,0.7); }
+        .class-dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+        .class-name { flex: 1; font-weight: 500; }
+        .class-pct  { font-weight: 700; color: var(--primary); min-width: 55px; text-align: right; }
+        .pct-bar {
+            flex: 2;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .pct-fill { height: 100%; border-radius: 3px; }
+
+        /* Figures cartographiques */
+        .fig-card {
+            margin: 0;
+            height: 100%;
+            background: rgba(0,0,0,0.35);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: border-color 0.3s ease;
+        }
+        .fig-card:hover { border-color: var(--primary); }
+        .fig-card img { width: 100%; height: auto; display: block; }
+        .fig-card figcaption { padding: 0.75rem 1rem; color: var(--gray-light); font-size: 0.85rem; }
+
+        .note-box {
+            background: rgba(232, 93, 4, 0.1);
+            border: 1px solid rgba(232,93,4,0.3);
+            border-radius: 10px;
+            padding: 1rem 1.25rem;
+            margin: 1rem 0;
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+        }
+        .note-box i { color: var(--fire-orange); margin-top: 0.1rem; flex-shrink: 0; }
+        .note-box p { margin: 0; color: var(--gray-light); font-size: 0.9rem; }
+
+        .badge {
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            margin: 0.25rem;
+            border-radius: 20px;
+        }
+        .bg-primary  { background-color: var(--primary)   !important; }
+        .bg-secondary{ background-color: var(--secondary) !important; }
+        .text-primary{ color: var(--primary) !important; }
+
+        .btn {
+            border-radius: 30px;
+            padding: 0.75rem clamp(1.5rem, 3vw, 2rem);
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-primary { background-color: var(--primary); border-color: var(--primary); }
+        .btn-primary:hover { background-color: var(--primary-dark); border-color: var(--primary-dark); transform: translateY(-3px); }
+        .btn-outline-primary { color: var(--primary); border-color: var(--primary); }
+        .btn-outline-primary:hover { background-color: var(--primary); border-color: var(--primary); transform: translateY(-3px); }
+
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        footer { border-top: 1px solid rgba(255,255,255,0.1); padding: 2rem 0; }
+        .social-links a {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 40px; height: 40px;
+            background-color: rgb(164, 97, 20);
+            border-radius: 50%;
+            margin: 0 0.5rem;
+            color: var(--light);
+            transition: all 0.3s ease;
+        }
+        .social-links a:hover { background-color: var(--primary); transform: translateY(-3px); }
+
+        @media (max-width: 768px) {
+            .navbar-collapse {
+                background-color: rgba(18,18,18,0.95);
+                padding: 1rem;
+                border-radius: 10px;
+                margin-top: 1rem;
+                backdrop-filter: blur(10px);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">Théo Bucaille</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar"
+                    aria-controls="navbar" aria-expanded="false" aria-label="Afficher le menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbar">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="../index.html#about">À propos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../index.html#map-section">Parcours</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../index.html#projects">Projets</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../index.html#cartotheque">Cartothèque</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../index.html#skills">Compétences</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HEADER -->
+    <header class="project-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10">
+                    <p class="text-primary fw-semibold mb-2" style="letter-spacing:0.08em; font-size:0.85rem;">
+                        <i class="fas fa-city me-2"></i>DVF 2014-2025 — ANALYSE SPATIALE ET STATISTIQUE SOUS R — M2 SIGAT - OCTOBRE 2026
+                    </p>
+                    <h1>Dynamiques et sous-marchés immobiliers<br>dans les Hauts-de-Seine</h1>
+                    <p class="lead">Une approche géostatistique et spatiale des données DVF (2014-2025), avec correction de l’inflation</p>
+                    <div class="hero-tags">
+                        <span class="hero-tag r"><i class="fab fa-r-project me-1"></i>R · R Markdown</span>
+                        <span class="hero-tag gtfs">DVF</span>
+                        <span class="hero-tag ais">Lissage spatial</span>
+                        <span class="hero-tag qgis">ACP · CAH</span>
+                        <span class="hero-tag ferry">IRIS · Sections cadastrales</span>
+                        <span class="hero-tag gtfs">Inflation (IPC Insee)</span>
+                    </div>
+                    <a href="../index.html#projects" class="btn btn-outline-primary">
+                        <i class="fas fa-arrow-left me-2"></i>Retour aux projets
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="project-content" class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+
+                    <!-- INFOS PROJET -->
+                    <div class="bg-section fade-in">
+                        <div class="stage-info-grid">
+                            <div class="info-card"><i class="fas fa-calendar-alt"></i><h5>Rendu</h5><p>Octobre 2026</p></div>
+                            <div class="info-card"><i class="fas fa-graduation-cap"></i><h5>Formation</h5><p>Master 2 SIGAT</p></div>
+                            <div class="info-card"><i class="fas fa-users"></i><h5>Binôme</h5><p>Cyrille André</p></div>
+                            <div class="info-card"><i class="fas fa-map-marked-alt"></i><h5>Périmètre</h5><p>Hauts-de-Seine (92), avec 6 départements voisins pour les effets de bord</p></div>
+                            <div class="info-card"><i class="fas fa-database"></i><h5>Données clés</h5><p>DVF 2014-2025 · IRIS (IGN) · Sections cadastrales (DGFiP) · IPC (Insee)</p></div>
+                            <div class="info-card"><i class="fas fa-cogs"></i><h5>Outils</h5><p>R · R Markdown</p></div>
+                        </div>
+                        <div class="text-center mt-4 pt-2 border-top border-secondary" style="opacity: 0.7;">
+                            <strong>
+                                <i class="fas fa-users me-1"></i> Projet réalisé avec : 
+                                <a href="https://www.linkedin.com/in/cyrille-jo%C3%ABl-andr%C3%A91/" target="_blank" class="text-decoration-none">Cyrille André</a> •
+                            </strong>
+                        </div>
+                    </div>
+
+                    <!-- CONTEXTE & OBJECTIF -->
+                    <div class="bg-section fade-in">
+                        <h2 class="section-title">Contexte & objectif</h2>
+                        <p>Ce travail adapte la chaîne de traitement DVF vue en cours (Rennes Métropole) à un autre territoire : le <strong>département des Hauts-de-Seine</strong>, l’un des plus inégalitaires de France du point de vue des revenus. L’objectif est de décrire la structure spatiale des prix de l’immobilier, d’identifier des <strong>sous-marchés</strong> à l’échelle des IRIS et de mesurer l’évolution des prix entre 2014 et 2025 une fois l’<strong>inflation</strong> prise en compte.</p>
+                        <div class="row g-3 my-3">
+                            <div class="col-sm-6">
+                                <div class="stat-card"><span class="stat-number">12 millésimes</span><span class="stat-label">Fichiers DVF annuels de 2014 à 2025 (environ 6 Go de CSV)</span></div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="stat-card"><span class="stat-number">3 échelles</span><span class="stat-label">Communes, IRIS et sections cadastrales, plus un carroyage de 200 m et des surfaces lissées</span></div>
+                            </div>
+                        </div>
+                        <p>Le rendu est un unique document R Markdown, organisé en cinq parties : préparation des données, tendances spatiales, échelle locale, typologie des sous-marchés et effet de l’inflation.</p>
+                    </div>
+
+                    <!-- DONNÉES -->
+                    <div class="bg-section fade-in">
+                        <h2 class="section-title">Données mobilisées</h2>
+                        <div class="row g-4">
+                            <div class="col-md-6"><div class="methodology-item"><h5><i class="fas fa-file-contract me-2"></i>DVF (DGFiP)</h5><p>Demandes de valeurs foncières 2014-2025, filtrées sur les ventes de maisons et d’appartements, sur le 92 et 6 départements voisins (75, 78, 91, 93, 94, 95).</p></div></div>
+                            <div class="col-md-6"><div class="methodology-item"><h5><i class="fas fa-chart-line me-2"></i>IPC annuel (Insee)</h5><p>Indice des prix à la consommation, ensemble des ménages, France, hors tabac. Base 2025 pour exprimer les prix en euros constants.</p></div></div>
+                            <div class="col-md-6"><div class="methodology-item"><h5><i class="fas fa-draw-polygon me-2"></i>Couches géographiques</h5><p>Communes et départements (COG), IRIS (IGN), sections cadastrales (DGFiP) et carroyage Insee.</p></div></div>
+                            <div class="col-md-6"><div class="methodology-item"><h5><i class="fas fa-users me-2"></i>Variables Insee par IRIS</h5><p>Catégorisation des communes et variables socio-économiques par IRIS, mobilisées avec les indicateurs immobiliers pour la typologie.</p></div></div>
+                        </div>
+                    </div>
+
+                    <!-- MÉTHODOLOGIE -->
+                    <div class="bg-section fade-in">
+                        <h2 class="section-title">Méthodologie : chaîne de traitement sous R</h2>
+                        <div class="steps-timeline">
+                            <div class="step-item"><h6><i class="fas fa-bolt me-2"></i>Étape 1 – Import et assemblage parallélisé</h6><p>Lecture rapide des 12 fichiers annuels avec <code>fread()</code> (data.table), filtrage maisons/appartements et assemblage en parallèle. Le fichier assemblé est mis en cache pour ne pas relire 6 Go de CSV à chaque knit.</p></div>
+                            <div class="step-item"><h6><i class="fas fa-broom me-2"></i>Étape 2 – Nettoyage</h6><p>Suppression des doublons et des mutations multiventes (conservation des mutations simples), puis seuils de prix et de surface fixés par percentiles et histogrammes, calculés sur le 92 uniquement.</p></div>
+                            <div class="step-item"><h6><i class="fas fa-coins me-2"></i>Étape 3 – Correction de l’inflation</h6><p>Rattachement de chaque mutation à son année, puis conversion en euros constants 2025. Les valeurs d’origine sont conservées dans des colonnes suffixées <code>_nominal</code>.</p></div>
+                            <div class="step-item"><h6><i class="fas fa-ruler-combined me-2"></i>Étape 4 – Prix au m² et enrichissement</h6><p>Calcul du prix au m², seuils sur les valeurs extrêmes, puis ajout des variables communales, EPCI, départementales et de la catégorisation Insee.</p></div>
+                            <div class="step-item"><h6><i class="fas fa-layer-group me-2"></i>Étape 5 – Agrégations spatiales</h6><p>Transformation des mutations en couche <code>sf</code>, jointures spatiales et calcul du nombre de mutations, du prix moyen et de la surface moyenne par commune, par IRIS, par section cadastrale et par maille de 200 m.</p></div>
+                            <div class="step-item"><h6><i class="fas fa-water me-2"></i>Étape 6 – Lissage spatial</h6><p>Surfaces lissées des prix au m² avec un noyau circulaire, à partir des valeurs agrégées (IRIS, sections cadastrales) puis directement des mutations. Distances au plus proche voisin et autocorrélation spatiale (indice de Moran) pour cadrer le choix du rayon.</p></div>
+                            <div class="step-item"><h6><i class="fas fa-sitemap me-2"></i>Étape 7 – Typologie des sous-marchés</h6><p>Variables centrées-réduites par IRIS, ACP (FactoMineR) puis classification ascendante hiérarchique, partition en 6 classes et cartographie.</p></div>
+                            <div class="step-item"><h6><i class="fas fa-balance-scale me-2"></i>Étape 8 – Effet de l’inflation</h6><p>Comparaison annuelle de la médiane du prix au m² nominal et en euros constants 2025, pour les maisons et les appartements.</p></div>
+                        </div>
+                        <div class="note-box mt-2"><i class="fas fa-memory"></i><p>Les départements voisins ne servent qu’à limiter les effets de bord lors des lissages : tous les seuils de nettoyage sont calculés et appliqués sur le 92 seulement.</p></div>
+                    </div>
+
+                    <!-- INFLATION -->
+                    <div class="bg-section fade-in">
+                        <h2 class="section-title">Prise en compte de l’inflation</h2>
+                        <p>Sur une décennie, les prix nominaux inscrits dans les actes de vente donnent une image trompeuse de la dynamique du marché : c’est l’« illusion monétaire ». Chaque prix est donc converti en euros constants de 2025 avec l’IPC annuel de l’Insee.</p>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="indice-card">
+                                    <div class="indice-icon">🧮</div>
+                                    <h5 class="text-primary">Coefficient d’inflation</h5>
+                                    <div class="formula">coef(t) = IPC(2025) / IPC(t)</div>
+                                    <p class="mt-2">Coefficient multiplicateur propre à l’année <em>t</em> de la mutation, appliqué à chaque prix.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="indice-card">
+                                    <div class="indice-icon">💶</div>
+                                    <h5 class="text-primary">Prix en euros constants</h5>
+                                    <div class="formula">prix(2025 €) = prix_nominal × coef(t)</div>
+                                    <p class="mt-2">Les colonnes de base du script sont recalculées en euros constants ; les valeurs payées restent disponibles en <code>_nominal</code>.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RÉSULTATS : CARTES -->
+                    <div class="bg-section fade-in">
+                        <h2 class="section-title">Résultats : de la commune au quartier</h2>
+                        <p>Descendre d’échelle révèle des écarts que la commune masque. Les prix les plus élevés se concentrent autour de Neuilly-sur-Seine, Levallois-Perret et Boulogne-Billancourt, tandis que le nord (Gennevilliers, Colombes) et le sud du département restent nettement moins chers.</p>
+                        <div class="row g-4 my-2">
+                            <div class="col-md-6">
+                                <figure class="fig-card">
+                                    <a href="../img/Autres/dvf-prix-m2-communes.webp" target="_blank"><img src="../img/Autres/dvf-prix-m2-communes.webp" alt="Prix moyen au m² par commune" loading="lazy"></a>
+                                    <figcaption><strong>Prix moyen au m² par commune</strong> — euros constants 2025, 2014-2025</figcaption>
+                                </figure>
+                            </div>
+                            <div class="col-md-6">
+                                <figure class="fig-card">
+                                    <a href="../img/Autres/dvf-prix-m2-iris.webp" target="_blank"><img src="../img/Autres/dvf-prix-m2-iris.webp" alt="Prix moyen au m² par IRIS" loading="lazy"></a>
+                                    <figcaption><strong>Prix moyen au m² par IRIS</strong> — même indicateur à une échelle plus fine</figcaption>
+                                </figure>
+                            </div>
+                            <div class="col-12">
+                                <figure class="fig-card">
+                                    <a href="../img/Autres/dvf-lissage-prix-m2.webp" target="_blank"><img src="../img/Autres/dvf-lissage-prix-m2.webp" alt="Surface lissée des prix au m²" loading="lazy"></a>
+                                    <figcaption><strong>Surface lissée des prix au m²</strong> — calculée directement à partir des mutations, rayon de 500 m</figcaption>
+                                </figure>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TYPOLOGIE -->
+                    <div class="bg-section fade-in">
+                        <h2 class="section-title">Typologie des sous-marchés immobiliers</h2>
+                        <p>La classification ascendante hiérarchique sur les IRIS distingue <strong>6 sous-marchés</strong>. Le nombre de classes a été choisi avec le graphique des gains d’inertie inter-classe, qui montre un saut net après la sixième : mieux vaut peu de classes bien différenciées qu’une partition trop fine.</p>
+                        <div class="row g-4 align-items-center my-2">
+                            <div class="col-lg-7">
+                                <figure class="fig-card">
+                                    <a href="../img/Autres/dvf-typologie-sous-marches.webp" target="_blank"><img src="../img/Autres/dvf-typologie-sous-marches.webp" alt="Sous-marchés immobiliers en Hauts-de-Seine à l’échelon des IRIS" loading="lazy"></a>
+                                    <figcaption><strong>Sous-marchés immobiliers</strong> — échelon IRIS, 2014-2025</figcaption>
+                                </figure>
+                            </div>
+                            <div class="col-lg-5">
+                                <div class="class-row"><div class="class-dot" style="background:#2a9d8f;"></div><span class="class-name">1 · Pavillonnaire résidentiel aisé</span></div>
+                                <div class="class-row"><div class="class-dot" style="background:#264653;"></div><span class="class-name">2 · Quartiers mixtes, revenus modestes</span></div>
+                                <div class="class-row"><div class="class-dot" style="background:#fcbf49;"></div><span class="class-name">3 · Classes moyennes urbaines supérieures</span></div>
+                                <div class="class-row"><div class="class-dot" style="background:#e76f51;"></div><span class="class-name">4 · Quartiers populaires en appartements</span></div>
+                                <div class="class-row"><div class="class-dot" style="background:#0077e6;"></div><span class="class-name">5 · Maisons à bas prix, populations modestes</span></div>
+                                <div class="class-row"><div class="class-dot" style="background:#8e5ea2;"></div><span class="class-name">6 · Hypercentre très aisé et inégalitaire</span></div>
+                                <div class="class-row"><div class="class-dot" style="background:#d9d9d9;"></div><span class="class-name">Non classifiable</span></div>
+                            </div>
+                        </div>
+                        <div class="note-box"><i class="fas fa-info-circle"></i><p>Les IRIS « non classifiables » sont ceux dont les variables Insee ne sont pas significatives : ils sont écartés de l’ACP et de la CAH. Le rendu complet contient aussi une version interactive de cette carte, et la typologie est exportée en GeoPackage pour un usage en SIG.</p></div>
+                    </div>
+
+                    <!-- ÉVOLUTION TEMPORELLE -->
+                    <div class="bg-section fade-in">
+                        <h2 class="section-title">Évolution 2014-2025 : le nord du département</h2>
+                        <p>Une série de cartes lissées, année par année, suit le prix au m² des appartements dans le nord des Hauts-de-Seine, en euros constants 2025.</p>
+                        <div class="row g-4 my-2">
+                            <div class="col-md-6">
+                                <figure class="fig-card">
+                                    <a href="../img/Autres/dvf-serie-lissee-2014-2019.webp" target="_blank"><img src="../img/Autres/dvf-serie-lissee-2014-2019.webp" alt="Prix des appartements, 2014 à 2019" loading="lazy"></a>
+                                    <figcaption><strong>Prix des appartements, 2014 à 2019</strong> — surfaces lissées, euros constants 2025</figcaption>
+                                </figure>
+                            </div>
+                            <div class="col-md-6">
+                                <figure class="fig-card">
+                                    <a href="../img/Autres/dvf-serie-lissee-2020-2025.webp" target="_blank"><img src="../img/Autres/dvf-serie-lissee-2020-2025.webp" alt="Prix des appartements, 2020 à 2025" loading="lazy"></a>
+                                    <figcaption><strong>Prix des appartements, 2020 à 2025</strong> — surfaces lissées, euros constants 2025</figcaption>
+                                </figure>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- EFFET INFLATION -->
+                    <div class="bg-section fade-in">
+                        <h2 class="section-title">Effet de l’inflation : l’illusion monétaire</h2>
+                        <p>En prix nominaux, le marché semble avoir fortement progressé entre 2014 et 2025. Une fois l’inflation corrigée, le constat s’inverse : le pouvoir d’achat immobilier a légèrement reculé.</p>
+                        <div class="row g-3 my-2">
+                            <div class="col-sm-6">
+                                <div class="stat-card"><span class="stat-number">−1,5 %</span><span class="stat-label">Appartements en euros constants (+18,1 % en nominal)</span></div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="stat-card"><span class="stat-number">−5,9 %</span><span class="stat-label">Maisons en euros constants (+12,8 % en nominal)</span></div>
+                            </div>
+                        </div>
+                        <div style="overflow-x:auto;">
+                            <table class="table table-dark table-hover mt-3" style="border-radius:12px; background:rgba(0,0,0,0.4);">
+                                <thead><tr><th>Type de bien</th><th>Variation nominale</th><th>Variation réelle</th><th>Médiane 2014 (€ 2025/m²)</th><th>Médiane 2025 (€/m²)</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Appartements</td><td>+18,1 %</td><td>−1,5 %</td><td>≈ 6 530</td><td>≈ 6 435</td></tr>
+                                    <tr><td>Maisons</td><td>+12,8 %</td><td>−5,9 %</td><td>≈ 7 640</td><td>≈ 7 190</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="row g-4 mt-1">
+                            <div class="col-12">
+                                <figure class="fig-card">
+                                    <a href="../img/DVF/dvf-inflation-nominal-constant.webp" target="_blank"><img src="../img/DVF/dvf-inflation-nominal-constant.webp" alt="Prix médian au m² : nominal et constant" loading="lazy"></a>
+                                    <figcaption><strong>Prix médian au m² : nominal et constant</strong> — appartements et maisons, 2014-2025</figcaption>
+                                </figure>
+                            </div>
+                        </div>
+                        <p class="mt-3">Les appartements résistent mieux, ce qui traduit la solidité de la demande dans un département très dense. Les maisons subissent une érosion plus nette de leur valeur réelle sur la période.</p>
+                    </div>
+
+                    <!-- LIMITES -->
+                    <div class="bg-section fade-in">
+                        <h2 class="section-title">Limites identifiées & perspectives</h2>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="methodology-item"><h5><i class="fas fa-filter"></i> Mutations simples</h5><p>Les multiventes sont écartées du jeu de données : les transactions portant sur plusieurs biens ne sont pas représentées dans les prix au m².</p></div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="methodology-item"><h5><i class="fas fa-question-circle"></i> IRIS non classifiables</h5><p>Certains IRIS n’ont pas de variables Insee exploitables et restent hors de la typologie, ce qui laisse des zones blanches sur la carte.</p></div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="methodology-item"><h5><i class="fas fa-percent"></i> Un indice général des prix</h5><p>L’IPC mesure l’inflation de l’ensemble des biens de consommation : il ne reflète pas l’évolution propre du coût du logement.</p></div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="methodology-item"><h5><i class="fas fa-ruler"></i> Choix du rayon de lissage</h5><p>Le résultat des surfaces lissées dépend du rayon retenu (500 m ici) : tester d’autres rayons permettrait d’évaluer la sensibilité des cartes.</p></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RENDU -->
+                    <div class="bg-section fade-in" id="rendu">
+                        <h2 class="section-title">Rendu du projet</h2>
+                        <p>Le document R Markdown complet (code, cartes, graphiques et carte interactive) est consultable en HTML. Il est volumineux (environ 28 Mo) : l’aperçu ne se charge qu’à la demande.</p>
+                        <div class="text-center py-3">
+                            <a href="../img/Rendu_HTML_DVF_A_Cyrille_B_Théo.html" target="_blank" class="btn btn-primary me-2 mb-2">
+                                <i class="fas fa-external-link-alt me-2"></i>Ouvrir le rendu complet
+                            </a>
+                            <button type="button" class="btn btn-outline-primary mb-2" id="load-preview"
+                                    onclick="var f=document.getElementById('rendu-frame'); f.src='../img/Rendu_HTML_DVF_A_Cyrille_B_Théo.html'; f.style.display='block'; this.style.display='none';">
+                                <i class="fas fa-eye me-2"></i>Charger l’aperçu ici
+                            </button>
+                            <iframe id="rendu-frame" title="Rendu R Markdown DVF Hauts-de-Seine" loading="lazy" style="display:none; width:100%; height:1300px; border:0; border-radius:12px; margin-top:1rem; background:#fff;"></iframe>
+                            <p class="mt-3" style="color:var(--gray-light); font-size:0.9rem;">
+                                <i class="fas fa-file-code me-2 text-primary"></i>
+                                Dynamiques et sous-marchés immobiliers dans les Hauts-de-Seine (2014-2025) – M2 SIGAT
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- COMPÉTENCES -->
+                    <div class="bg-section fade-in">
+                        <h2 class="section-title">Compétences mobilisées</h2>
+                        <div>
+                            <span class="badge bg-primary">R · R Markdown</span>
+                            <span class="badge bg-primary">Données DVF</span>
+                            <span class="badge bg-primary">Lissage spatial</span>
+                            <span class="badge bg-secondary">sf · terra · spatstat</span>
+                            <span class="badge bg-secondary">Autocorrélation spatiale (Moran)</span>
+                            <span class="badge bg-secondary">ACP · CAH (FactoMineR)</span>
+                            <span class="badge" style="background:var(--fire-orange);">Nettoyage de données volumineuses</span>
+                            <span class="badge" style="background:var(--fire-orange);">Parallélisation (data.table · future)</span>
+                            <span class="badge" style="background:var(--fire-orange);">Cartographie thématique (tmap · mapsf)</span>
+                            <span class="badge" style="background:var(--fire-orange);">Correction de l’inflation</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-4">
+        <div class="container text-center">
+            <p>&copy; <span id="year"></span> Théo Bucaille — Tous droits réservés.</p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/théo-bucaille/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                <a href="mailto:theo.bucaille1@gmail.com"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+            crossorigin="anonymous"></script>
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
