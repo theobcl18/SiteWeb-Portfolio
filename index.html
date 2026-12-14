@@ -184,7 +184,7 @@
                                 <i class="fa-solid fa-building-circle-check fa-2x text-primary"></i>
                                 <h4 class="text-primary mb-3">Projet de l'atlas en cours de publication</h4>
                             </div>
-                            <h5 class="card-title"> STAGE - Mise en place d'une base de données foncier & Atlas cartographique des Servitudes d'Utilités publiques </h5>
+                            <h5 class="card-title"> STAGE - Mise en place d'une base de données foncière & Atlas cartographique des Servitudes d'Utilités publiques </h5>
                             <p class="card-text flex-grow-1">
                                 Stage de 5 mois au sein de l'EPCI "Entre Bièvre et Rhônes" pour la création d'une base de données foncier.
                             </p>
@@ -237,7 +237,10 @@
                             </p>
                             <div class="mt-auto">
                                 <span class="badge bg-primary mb-2" data-badges="enquêtes">Bibliographie</span>
-                                <a href="" class="btn btn-sm btn-primary mt-2">Voir le projet</a>
+                                <span class="btn-project disabled" style="opacity: 0.5; pointer-events: none;">
+                                    <i class="fas fa-hourglass-half"></i>Prochainement
+                                </span>
+                                <!-- <a href="" class="btn btn-sm btn-primary mt-2">Voir le projet</a> -->
                             </div>
                         </div>
                     </div>
@@ -560,7 +563,10 @@
                             <div class="mt-auto">
                                 <span class="badge bg-primary mb-2" data-badges="javascript">Javascript</span>
                                 <span class="badge bg-primary mb-2" data-badges="api">API Overpass</span>
-                                <a href="" class="btn btn-sm btn-primary mt-2">Prochainement</a>
+                                <span class="btn-project disabled" style="opacity: 0.5; pointer-events: none;">
+                                    <i class="fas fa-hourglass-half"></i>Prochainement
+                                </span>
+                                <!-- <a href="" class="btn btn-sm btn-primary mt-2">Voir le projet</a> -->
                             </div>
                         </div>
                     </div>
@@ -875,116 +881,29 @@
             <!-- Bande déroulante des compétences -->
             <div class="skills-scroll-container fade-in">
                 <div class="skills-scroll-track">
-                    <!-- QGIS -->
-                    <div class="skill-item">
-                        <img src="https://cms.geobretagne.fr/sites/default/files/vignettes/qgis.png" alt="QGIS" class="skill-logo">
-                        <span class="skill-name">QGIS</span>
-                    </div>
-                    
-                    <!-- ArcGIS -->
-                    <div class="skill-item">
-                        <img src="https://www.esri.com/content/dam/esrisites/en-us/common/icons/product-logos/ArcGIS-Pro.png" alt="ArcGIS" class="skill-logo">
-                        <span class="skill-name">ArcGIS</span>
-                    </div>
-                    
-                    <!-- SQL -->
-                    <div class="skill-item">
-                        <img src="https://cdn-icons-png.flaticon.com/512/2772/2772128.png" alt="SQL" class="skill-logo">
-                        <span class="skill-name">SQL</span>
-                    </div>
-                    
-                    <!-- Python -->
-                    <div class="skill-item">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Python-logo-notext.svg/250px-Python-logo-notext.svg.png" alt="Python" class="skill-logo">
-                        <span class="skill-name">Python</span>
-                    </div>
-                    
-                    <!-- R -->
-                    <div class="skill-item">
-                        <img src="https://www.r-project.org/logo/Rlogo.png" alt="R" class="skill-logo">
-                        <span class="skill-name">R</span>
-                    </div>
-                    
-                    <!-- FME -->
-                    <div class="skill-item">
-                        <img src="https://upload.wikimedia.org/wikipedia/en/b/b3/FME_Software_Logo.svg" alt="FME" class="skill-logo">
-                        <span class="skill-name">FME</span>
-                    </div>
-                    
-                    <!-- HTML -->
-                    <div class="skill-item">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/HTML5_logo_and_wordmark.svg/500px-HTML5_logo_and_wordmark.svg.png" alt="HTML" class="skill-logo">
-                        <span class="skill-name">HTML</span>
-                    </div>
-                    
-                    <!-- CSS -->
-                    <div class="skill-item">
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFbYG0r_DnOfFeXAv5z9ZuVQk_kCJGrxqMKg&s" alt="CSS" class="skill-logo">
-                        <span class="skill-name">CSS</span>
-                    </div>
+                    <!-- 1re série -->
+                    <div class="skill-item"><img src="img/Logos/qgis.svg" alt="QGIS" class="skill-logo"><span class="skill-name">QGIS</span></div>
+                    <div class="skill-item"><img src="img/Logos/arcgis.svg" alt="ArcGIS" class="skill-logo"><span class="skill-name">ArcGIS</span></div>
+                    <div class="skill-item"><img src="img/Logos/POSTGRES.webp" alt="PostgreSQL" class="skill-logo"><span class="skill-name">PostgreSQL</span></div>
+                    <div class="skill-item"><img src="img/Logos/python.svg" alt="Python" class="skill-logo"><span class="skill-name">Python</span></div>
+                    <div class="skill-item"><img src="img/Logos/r.svg" alt="R" class="skill-logo"><span class="skill-name">R</span></div>
+                    <div class="skill-item"><img src="img/Logos/FME.png" alt="FME" class="skill-logo"><span class="skill-name">FME</span></div>
+                    <div class="skill-item"><img src="img/Logos/html5.svg" alt="HTML" class="skill-logo"><span class="skill-name">HTML</span></div>
+                    <div class="skill-item"><img src="img/Logos/css3.svg" alt="CSS" class="skill-logo"><span class="skill-name">CSS</span></div>
+                    <div class="skill-item"><img src="img/Logos/inkscape.svg" alt="Inkscape" class="skill-logo"><span class="skill-name">Inkscape</span></div>
+                    <div class="skill-item"><img src="img/Logos/javascript.svg" alt="JavaScript" class="skill-logo"><span class="skill-name">JavaScript</span></div>
 
-                    <!-- Inkscape -->
-                    <div class="skill-item">
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3-FTAJ23hbJ-g69BsksRQhgkeol-xu1NIaA&s" alt="Inkscape" class="skill-logo">
-                        <span class="skill-name">Inkscape</span>
-                    </div>
-
-                    <!-- JavaScript -->
-                    <div class="skill-item">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Javascript-shield.svg/1920px-Javascript-shield.svg.png" alt="JavaScript" class="skill-logo">
-                        <span class="skill-name">JavaScript</span>
-                    </div>
-                    
-                    <!-- Répétition pour l'animation continue -->
-                    <div class="skill-item">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/QGIS_logo_new.svg/1200px-QGIS_logo_new.svg.png" alt="QGIS" class="skill-logo">
-                        <span class="skill-name">QGIS</span>
-                    </div>
-                    
-                    <div class="skill-item">
-                        <img src="https://www.esri.com/content/dam/esrisites/en-us/common/icons/product-logos/ArcGIS-Pro.png" alt="ArcGIS" class="skill-logo">
-                        <span class="skill-name">ArcGIS</span>
-                    </div>
-                    
-                    <div class="skill-item">
-                        <img src="https://cdn-icons-png.flaticon.com/512/2772/2772128.png" alt="SQL" class="skill-logo">
-                        <span class="skill-name">SQL</span>
-                    </div>
-                    
-                    <div class="skill-item">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Python-logo-notext.svg/1200px-Python-logo-notext.svg.png" alt="Python" class="skill-logo">
-                        <span class="skill-name">Python</span>
-                    </div>
-                    
-                    <div class="skill-item">
-                        <img src="https://www.r-project.org/logo/Rlogo.png" alt="R" class="skill-logo">
-                        <span class="skill-name">R</span>
-                    </div>
-                    
-                    <div class="skill-item">
-                        <img src="https://upload.wikimedia.org/wikipedia/en/b/b3/FME_Software_Logo.svg" alt="FME" class="skill-logo">
-                        <span class="skill-name">FME</span>
-                    </div>
-                    
-                    <div class="skill-item">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/HTML5_logo_and_wordmark.svg/1200px-HTML5_logo_and_wordmark.svg.png" alt="HTML" class="skill-logo">
-                        <span class="skill-name">HTML</span>
-                    </div>
-
-                    <div class="skill-item">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Inkscape_Logo.svg/1200px-Inkscape_Logo.svg.png" alt="Inkscape" class="skill-logo">
-                        <span class="skill-name">Inkscape</span>
-                    </div>
-                    
-                    <div class="skill-item">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/CSS3_logo_and_wordmark.svg/1200px-CSS3_logo_and_wordmark.svg.png" alt="CSS" class="skill-logo">
-                        <span class="skill-name">CSS</span>
-                    </div>
-                    
-                    <div class="skill-item">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Unofficial_JavaScript_logo_2.svg/1200px-Unofficial_JavaScript_logo_2.svg.png" alt="JavaScript" class="skill-logo">
-                        <span class="skill-name">JavaScript</span>
-                    </div>
+                    <!-- 2e série (doublon pour la boucle infinie) -->
+                    <div class="skill-item"><img src="img/Logos/qgis.svg" alt="QGIS" class="skill-logo"><span class="skill-name">QGIS</span></div>
+                    <div class="skill-item"><img src="img/Logos/arcgis.svg" alt="ArcGIS" class="skill-logo"><span class="skill-name">ArcGIS</span></div>
+                    <div class="skill-item"><img src="img/Logos/POSTGRES.webp" alt="PostgreSQL" class="skill-logo"><span class="skill-name">PostgreSQL</span></div>
+                    <div class="skill-item"><img src="img/Logos/python.svg" alt="Python" class="skill-logo"><span class="skill-name">Python</span></div>
+                    <div class="skill-item"><img src="img/Logos/r.svg" alt="R" class="skill-logo"><span class="skill-name">R</span></div>
+                    <div class="skill-item"><img src="img/Logos/FME.png" alt="FME" class="skill-logo"><span class="skill-name">FME</span></div>
+                    <div class="skill-item"><img src="img/Logos/html5.svg" alt="HTML" class="skill-logo"><span class="skill-name">HTML</span></div>
+                    <div class="skill-item"><img src="img/Logos/css3.svg" alt="CSS" class="skill-logo"><span class="skill-name">CSS</span></div>
+                    <div class="skill-item"><img src="img/Logos/inkscape.svg" alt="Inkscape" class="skill-logo"><span class="skill-name">Inkscape</span></div>
+                    <div class="skill-item"><img src="img/Logos/javascript.svg" alt="JavaScript" class="skill-logo"><span class="skill-name">JavaScript</span></div>
                 </div>
             </div>
             

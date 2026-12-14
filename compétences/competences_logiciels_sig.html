@@ -24,16 +24,19 @@
     <!-- Style CSS personnalisé (identique au portfolio) -->
     <style>
         :root {
-            --primary: #fe9b38;
-            --primary-dark: #ffffff;
-            --secondary: #488ed4;
-            --dark: #b84a4a;
-            --red: #b72a2a;
-            --light: #f8f9fa;
-            --gray: #6c757d;
-            --gray-light: #adb5bd;
-            --fond: #65594c;
+        --primary: #fe9b38;
+        --primary-dark: #ffffff;
+        --secondary: #488ed4;
+        --dark: #000000;
+        --red: #b72a2a;
+        --light: #f8f9fa;
+        --gray: #3A3534;
+        --gray-light: #adb5bd;
+        --map-color: #c6a719;
+        --fond:#65594c;
         }
+
+/* ---------------------- GENERAL ---------------------- */
 
         * {
             box-sizing: border-box;
@@ -70,7 +73,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(135deg, rgba(18, 18, 18, 0.95) 0%, rgba(30, 30, 30, 0.9) 100%);
+            background: linear-gradient(135deg, #696666f2 0%, rgba(30, 30, 30, 0.9) 100%);
             z-index: -1;
         }
 
@@ -124,6 +127,23 @@
             transition: width 0.3s ease;
         }
 
+        .project-header {
+            padding: clamp(6rem, 15vw, 8rem) 0 clamp(3rem, 8vw, 5rem);
+        }
+
+        .project-header h1 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+        }
+
+        .project-header p {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            color: var(--gray-light);
+            margin-bottom: 2rem;
+        }
+
         section {
             padding: clamp(3rem, 8vw, 5rem) 0;
             position: relative;
@@ -153,10 +173,9 @@
             border-radius: 15px;
             padding: clamp(1.5rem, 4vw, 3rem);
             margin-bottom: 2rem;
-            box-shadow: 0 10px 30px rgb(205, 92, 0);
+            box-shadow: 0 8px 20px rgb(208, 208, 208);
             transition: transform 0.3s ease;
             backdrop-filter: blur(10px);
-            border: 0.5px solid rgba(205, 92, 0);
         }
 
         .bg-section:hover {
@@ -213,6 +232,39 @@
 
         .bg-secondary {
             background-color: var(--secondary) !important;
+        }
+
+        /*===============================*/
+        /* Bouton de base */
+        /*===============================*/
+
+        .btn {
+            border-radius: 30px;
+            padding: 0.75rem clamp(1.5rem, 3vw, 2rem);
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            border-color: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        .btn-outline-primary {
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .btn-outline-primary:hover {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-3px);
         }
 
 
@@ -394,19 +446,27 @@
         </div>
     </nav>
 
+    <!-- EN-TÊTE -->
+    <header class="project-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10">
+                    <p class="text-primary fw-semibold mb-2" style="letter-spacing:0.08em; font-size:0.85rem;">
+                        <i class="fas fa-book me-2"></i>RESOLUTION DE PROBLEMES EN GEOMATIQUE — M1 SIGAT — OCTOBRE 2025
+                    </p>
+                    <h1>Traitement et analyse de données matricielles</h1>
+                    <p class="lead">Perspectives en matière d'éolien au large de la Bretagne</p>
+                    <a href="../index.html#skills" class="btn btn-outline-primary">
+                        <i class="fas fa-arrow-left me-2"></i>Retour aux compétences
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
     <!-- SECTION PRINCIPALE -->
     <section class="py-5" style="margin-top: 80px;">
         <div class="container">
-            <!-- Bouton retour -->
-            <div class="back-button">
-                <a href="../index.html#skills">
-                    <i class="fas fa-arrow-left me-2"></i>Retour aux compétences
-                </a>
-            </div>
-
-            <!-- Titre principal -->
-            <h1 class="section-title">Logiciels SIG</h1>
-
             <!-- Introduction -->
             <div class="bg-section fade-in">
                 <div class="row align-items-center">
@@ -426,7 +486,7 @@
             <div class="bg-section fade-in">
                 <div class="row align-items-center mb-4">
                     <div class="col-md-3 text-center">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/QGIS_logo_new.svg/1200px-QGIS_logo_new.svg.png" 
+                        <img src="../img/logos/qgis.svg" 
                              alt="QGIS" class="software-logo">
                     </div>
                     <div class="col-md-9">
@@ -472,12 +532,12 @@
                     <div class="project-example">
                         <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
                             <div>
-                                <h6>Analyse multicritère pour localisation étudiante</h6>
-                                <p>Scoring spatial pour identifier les zones optimales pour l'habitat étudiant à Rennes.</p>
-                                <span class="badge bg-primary">Analyse multicritère</span>
-                                <span class="badge bg-primary">Scoring spatial</span>
+                                <h6>Création d'un atlas départemental.</h6>
+                                <p>Cartographie sur le domaine des réseaux (maritime, ferroviaire, routière, énergie, réseau).</p>
+                                <span class="badge bg-primary">Cartographie</span>
+                                <span class="badge bg-primary">Analyse spatiale</span>
                             </div>
-                            <a href="../projects_list/" class="btn-project">
+                            <a href="../projects_list/Projet-atelier-gendarmerie-atlas360.html" class="btn-project">
                                 <i class="fas fa-external-link-alt"></i>Voir le projet
                             </a>
                         </div>
@@ -486,25 +546,20 @@
                     <div class="project-example">
                         <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
                             <div>
-                                <h6>Automatisation d'une analyse spatiale par département</h6>
-                                <p>Scoring spatial pour identifier les zones optimales pour l'habitat étudiant à Rennes.</p>
+                                <h6>Analyse spatiale</h6>
+                                <p>Scoring spatial pour identifier les zones optimales pour l'implantation d'un projet éolien.</p>
                                 <span class="badge bg-primary">Analyse multicritère</span>
                             </div>
-                            <a href="../projects_list/" class="btn-project">
+                            <a href="../projects_list/Projet-analyse-matricielle-eolien.html" class="btn-project">
                                 <i class="fas fa-external-link-alt"></i>Voir le projet
                             </a>
                         </div>
                     </div>
-
                 </div>
 
                 <!-- QGIS Modeleur -->
                 <div class="bg-section fade-in">
                     <div class="row align-items-center mb-4">
-                        <div class="col-md-3 text-center">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/QGIS_logo_new.svg/1200px-QGIS_logo_new.svg.png" 
-                                alt="QGIS" class="software-logo">
-                        </div>
                         <div class="col-md-9">
                             <h3 class="mb-2">Modeleur graphique QGIS</h3>
                             <p class="mb-3">Outil intégré à QGIS permettant de créer des chaînes de traitement automatisées via une interface visuelle.</p>
@@ -535,20 +590,19 @@
                         <div class="project-coming-soon">
                             <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
                                 <div>
-                                    <h6>Automatisation d'une analyse spatiale multi-critères <span class="coming-soon-badge">À VENIR</span></h6>
-                                    <p>Création d'un modèle automatisé pour ....</p>
+                                    <h6>Automatisation d'une analyse spatiale multi-critères</h6>
+                                    <p>Création d'un modèle automatisé pour un chargé de mobilité maritime</p>
                                     <ul class="small">
                                         <li>Intégration de multiples sources de données</li>
-                                        <li>Chaîne de traitements complète ...</li>
-                                        <li>Génération automatique de cartes et de rapports ? ...</li>
+                                        <li>Chaîne de traitements complète</li>
                                     </ul>
                                     <span class="badge bg-primary">Modélisation</span>
                                     <span class="badge bg-primary">Automatisation</span>
                                     <span class="badge bg-primary">Analyse spatiale</span>
                                 </div>
-                                <span class="btn-project disabled" style="opacity: 0.5; pointer-events: none;">
-                                    <i class="fas fa-hourglass-half"></i>Prochainement
-                                </span>
+                                <a href="../projects_list/Projet-automatisation-ais-gtfs.html" class="btn-project">
+                                    <i class="fas fa-external-link-alt"></i>Voir le projet
+                                </a>               
                             </div>
                         </div>
                     </div>
@@ -559,7 +613,7 @@
             <div class="bg-section fade-in">
                 <div class="row align-items-center mb-4">
                     <div class="col-md-3 text-center">
-                        <img src="https://www.esri.com/content/dam/esrisites/en-us/common/icons/product-logos/ArcGIS-Pro.png" 
+                        <img src="../img/logos/arcgis.svg" 
                              alt="ArcGIS" class="software-logo">
                     </div>
                     <div class="col-md-9">
@@ -598,10 +652,6 @@
                 <!-- ArcGIS ModelBuilder -->
                 <div class="bg-section fade-in">
                     <div class="row align-items-center mb-4">
-                        <div class="col-md-3 text-center">
-                            <img src="https://www.esri.com/content/dam/esrisites/en-us/common/icons/product-logos/ArcGIS-Pro.png" 
-                                alt="ArcGIS" class="software-logo">
-                        </div>
                         <div class="col-md-9">
                             <h3 class="mb-2">ArcGIS ModelBuilder</h3>
                             <p class="mb-3">Environnement de modélisation visuelle d'ArcGIS pour créer, éditer et gérer des workflows géotraitement automatisés.</p>
@@ -616,8 +666,7 @@
                     <div class="skill-detail-item">
                         <h5><i class="fas fa-check-circle text-primary me-2"></i>Compétences spécifiques</h5>
                         <ul class="mt-3">
-                            <li>Intégration de scripts Python dans les modèles</li>
-                            <li>Documentation et partage des modèles</li>
+                            <li>...</li>
                         </ul>
                     </div>
 
@@ -627,8 +676,8 @@
                         <div class="project-coming-soon">
                             <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
                                 <div>
-                                    <h6>....<span class="coming-soon-badge">À VENIR</span></h6>
-                                    <p>..S.</p>
+                                    <h6>Pas encore de réel projet réalisé</h6>
+                                    <p></p>
                                     <span class="badge bg-primary">...</span>
                                 </div>
                                 <span class="btn-project disabled" style="opacity: 0.5; pointer-events: none;">
@@ -645,7 +694,7 @@
             <div class="bg-section fade-in">
                 <div class="row align-items-center mb-4">
                     <div class="col-md-3 text-center">
-                        <img src="https://www.safe.com/wp-content/uploads/2020/06/FME-2020-Color-Positive.png" 
+                        <img src="../img/logos/FME.png" 
                              alt="FME" class="software-logo">
                     </div>
                     <div class="col-md-9">
@@ -653,9 +702,9 @@
                         <p class="mb-3">Outil d'ETL (Extract, Transform, Load) spécialisé dans la transformation de données géospatiales.</p>
                         
                         <div class="skill-level">
-                            <div class="skill-level-fill" style="width: 10%;"></div>
+                            <div class="skill-level-fill" style="width: 50%;"></div>
                         </div>
-                        <small>Niveau : Débutant++</small>
+                        <small>Niveau : Intermédiaire</small>
                     </div>
                 </div>
 
@@ -667,16 +716,26 @@
                         <li>Automatisation de processus de nettoyage de données</li>
                         <li>Intégration de données provenant de sources multiples</li>
                         <li>Validation et contrôle qualité des données</li>
+                        <li>Optimisation des chaînes de traitement</li>
+                        <li>Mapping</li>
                     </ul>
                 </div>
 
                 <div class="skill-detail-item">
                     <h5><i class="fas fa-project-diagram text-primary me-2"></i>Projets réalisés avec FME</h5>
+
                     <div class="project-example">
-                        <h6>Pas encore de réel projet réalisé</h6>
-                        <p>...</p>
-                        <span class="badge bg-primary">ETL</span>
-                        <span class="badge bg-primary">Transformation de données</span>
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                            <div>
+                                <h6>STAGE - Intégrer, gérer et automatiser des données réseaux d'AEP et d'ASS</h6>
+                                <p>Plusieurs missions</p>
+                                <span class="badge bg-primary">Cartographie</span>
+                                <span class="badge bg-primary">Analyse spatiale</span>
+                            </div>
+                            <a href="../projects_list/Projet-stage-Int-brt-neuf.html" class="btn-project">
+                                <i class="fas fa-external-link-alt"></i>Voir le projet
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>

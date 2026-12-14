@@ -710,6 +710,41 @@
         box-shadow: 0 10px 30px rgba(173, 181, 189, 0.2);
     }
 
+
+    /*===============================*/
+    /* Bouton de projet */
+    /*===============================*/
+
+    .btn-project {
+        background: transparent;
+        border: 2px solid var(--primary);
+        color: var(--primary);
+        padding: 0.5rem 1.5rem;
+        border-radius: 30px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+        margin-top: 1rem;
+    }
+
+    .btn-project:hover {
+        background: var(--primary);
+        color: var(--dark);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(254, 155, 56, 0.3);
+    }
+
+    .btn-project i {
+        margin-right: 0.5rem;
+        transition: transform 0.3s ease;
+    }
+
+    .btn-project:hover i {
+        transform: translateX(5px);
+    }
+
     /* Styles pour la bande de compétences */
     .skills-scroll-container {
         position: relative;
